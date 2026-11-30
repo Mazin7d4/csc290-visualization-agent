@@ -43,9 +43,11 @@ def test_history_returns_copy():
     })
 
     history = state.get_history()
+    history[0]["value"] = "changed"
     history.append({
         "action": "set_title",
         "value": "Test"
     })
 
     assert len(state.get_history()) == 1
+    assert state.get_history()[0]["value"] == "red"

@@ -1,4 +1,5 @@
 
+from copy import deepcopy
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -31,7 +32,7 @@ class ChartState:
             "color": self.color,
         }
 
-    def get_history(self) -> list[dict]:
-        """Return the editing history."""
+    def get_history(self) -> list[dict[str, Any]]:
+        """Return an independent copy of the editing history."""
 
-        return self.history.copy()
+        return deepcopy(self.history)
